@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Berita</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- 
+    POIN 1: STRUKTUR MAKRO
+    Layout utama memakai CSS Grid.
+    Terdapat Header, Sidebar, Main Content, dan Footer.
+  -->
+  <div class="dashboard-layout">
+
+    <!-- POIN 1: HEADER -->
+    <header class="site-header">
+      <div class="brand-wrap">
+        <button class="menu-toggle" id="menuToggle" aria-label="Buka menu">☰</button>
+        <div class="brand-logo">DB</div>
+        <div>
+          <h1>Dashboard Berita</h1>
+          <p>Portal ringkas untuk membaca berita terbaru</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <label class="search-box" for="searchInput">
+          <span>🔎</span>
+          <input id="searchInput" type="search" placeholder="Cari berita..." />
+        </label>
+        <button class="login-button" type="button">Admin</button>
+      </div>
+    </header>
+
+    <!-- POIN 1: SIDEBAR NAVIGASI -->
+    <aside class="sidebar" id="sidebar">
+      <nav class="side-nav">
+        <a href="#beranda" class="active">Beranda</a>
+        <a href="#carousel">Headline</a>
+        <a href="#statistik">Statistik</a>
+        <a href="#berita">Berita</a>
+        <a href="#kategori">Kategori</a>
+        <a href="#trending">Trending</a>
+      </nav>
+    </aside>
+
+    <!-- POIN 1: MAIN CONTENT AREA -->
+    <main class="main-content">
+
+      <section id="beranda" class="hero-panel searchable">
+        <div>
+          <p class="section-label">Beranda</p>
+          <h2>Selamat Datang di Dashboard Berita</h2>
+          <p>
+            Dashboard ini menampilkan headline, statistik berita,
+            kategori populer, dan daftar berita terbaru.
+          </p>
+        </div>
+        <button class="primary-button" type="button">Lihat Berita</button>
+      </section>
+
+      <!-- POIN 2: CAROUSEL DI MAIN CONTENT -->
+      <section id="carousel" class="carousel-panel searchable">
+        <div class="carousel-header">
+          <div>
+            <p class="section-label">Headline</p>
+            <h2>Berita Pilihan</h2>
+          </div>
+
+          <div class="carousel-buttons">
+            <button id="prevSlide" type="button" aria-label="Slide sebelumnya">‹</button>
+            <button id="nextSlide" type="button" aria-label="Slide berikutnya">›</button>
+          </div>
+        </div>
+
+        <div class="carousel-box">
+          <article class="carousel-slide active">
+            <span class="slide-label">Teknologi</span>
+            <h3>Kampus Memperkuat Sistem Digital Akademik</h3>
+            <p>
+              Sistem digital membantu mahasiswa mengakses jadwal, nilai,
+              dan informasi akademik dengan lebih mudah.
+            </p>
+          </article>
+
+          <article class="carousel-slide">
+            <span class="slide-label">Pendidikan</span>
+            <h3>Pelatihan Web Responsif Diikuti Mahasiswa</h3>
+            <p>
+              Pelatihan ini membahas penggunaan HTML, CSS Grid, Flexbox,
+              dan JavaScript untuk membangun halaman web.
+            </p>
+          </article>
+
+          <article class="carousel-slide">
+            <span class="slide-label">Kampus</span>
+            <h3>Perpustakaan Menambah Koleksi Digital</h3>
+            <p>
+              Koleksi digital membantu mahasiswa mencari referensi belajar
+              secara cepat melalui layanan online kampus.
+            </p>
+          </article>
+        </div>
+
+        <div class="carousel-dots" aria-label="Indikator carousel">
+          <button class="dot active" type="button" data-slide="0"></button>
+          <button class="dot" type="button" data-slide="1"></button>
+          <button class="dot" type="button" data-slide="2"></button>
+        </div>
+      </section>
+
+      <section id="statistik" class="stats-grid searchable">
+        <article class="stat-card">
+          <p>Berita Hari Ini</p>
+          <strong>24</strong>
+          <small>Berita sudah diterbitkan</small>
+        </article>
+
+        <article class="stat-card">
+          <p>Pembaca Aktif</p>
+          <strong>1.280</strong>
+          <small>Pengunjung hari ini</small>
+        </article>
+
+        <article class="stat-card">
+          <p>Kategori</p>
+          <strong>6</strong>
+          <small>Topik berita tersedia</small>
+        </article>
+
+        <article class="stat-card">
+          <p>Berita Populer</p>
+          <strong>8</strong>
+          <small>Masuk daftar trending</small>
+        </article>
+      </section>
+
+      <section class="content-grid">
+
+        <article id="berita" class="panel main-news searchable">
+          <div class="panel-header">
+            <div>
+              <p class="section-label">Berita Utama</p>
+              <h2>Perkembangan Teknologi Digital di Kampus</h2>
+            </div>
+            <span class="badge">Terbaru</span>
+          </div>
+
+          <div class="news-cover">NEWS</div>
+
+          <p>
+            Kampus mulai memperkuat penggunaan sistem digital untuk mendukung
+            kegiatan akademik, administrasi, dan layanan mahasiswa.
+          </p>
+
+          <button class="primary-button save-button" type="button">Simpan Berita</button>
+        </article>
+
+        <article id="trending" class="panel searchable">
+          <div class="panel-header">
+            <div>
+              <p class="section-label">Trending</p>
+              <h2>Berita Populer</h2>
+            </div>
+          </div>
+
+          <div class="trending-list">
+            <div class="trending-item">
+              <span>1</span>
+              <p>Mahasiswa mengikuti pelatihan web responsif.</p>
+            </div>
+
+            <div class="trending-item">
+              <span>2</span>
+              <p>Perpustakaan kampus menambah koleksi digital.</p>
+            </div>
+
+            <div class="trending-item">
+              <span>3</span>
+              <p>Seminar teknologi informasi diikuti ratusan peserta.</p>
+            </div>
+          </div>
+        </article>
+
+        <article id="kategori" class="panel searchable">
+          <div class="panel-header">
+            <div>
+              <p class="section-label">Kategori</p>
+              <h2>Kategori Berita</h2>
+            </div>
+          </div>
+
+          <div class="category-list">
+            <button type="button">Pendidikan</button>
+            <button type="button">Teknologi</button>
+            <button type="button">Kampus</button>
+            <button type="button">Ekonomi</button>
+            <button type="button">Olahraga</button>
+            <button type="button">Budaya</button>
+          </div>
+        </article>
+
+        <article class="panel searchable">
+          <div class="panel-header">
+            <div>
+              <p class="section-label">Terbaru</p>
+              <h2>Daftar Berita</h2>
+            </div>
+          </div>
+
+          <div class="news-list">
+            <div class="news-item">
+              <h3>Pelatihan desain web dilaksanakan minggu ini</h3>
+              <p>Berita ini membahas kegiatan pelatihan desain web untuk mahasiswa.</p>
+            </div>
+
+            <div class="news-item">
+              <h3>Mahasiswa aktif mengikuti lomba inovasi digital</h3>
+              <p>Beberapa mahasiswa mengikuti lomba inovasi berbasis teknologi.</p>
+            </div>
+
+            <div class="news-item">
+              <h3>Kampus memperbarui sistem informasi akademik</h3>
+              <p>Sistem baru dibuat untuk memudahkan layanan akademik.</p>
+            </div>
+          </div>
+        </article>
+
+      </section>
+    </main>
+
+    <!-- POIN 1: FOOTER -->
+    <footer class="site-footer">
+      <p>© 2026 Dashboard Berita. Dibuat dengan HTML, CSS Grid, Flexbox, Carousel, dan JavaScript.</p>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

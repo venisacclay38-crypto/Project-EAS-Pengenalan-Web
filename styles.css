@@ -1,0 +1,626 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #1f2329;
+  color: #f5f5f5;
+}
+
+/* =====================================================
+   POIN 1: STRUKTUR MAKRO MENGGUNAKAN CSS GRID
+   Layout utama memiliki Header, Sidebar, Main Content, dan Footer.
+   Bagian ini memakai grid-template-areas.
+===================================================== */
+
+.dashboard-layout {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas:
+    "header header"
+    "sidebar main"
+    "footer footer";
+}
+
+.site-header {
+  grid-area: header;
+}
+
+.sidebar {
+  grid-area: sidebar;
+}
+
+.main-content {
+  grid-area: main;
+}
+
+.site-footer {
+  grid-area: footer;
+}
+
+/* HEADER */
+
+.site-header {
+  background: #252a31;
+  border-bottom: 1px solid #3a4048;
+  padding: 16px 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+/* =====================================================
+   POIN 2: FLEXBOX 1
+   Mengatur logo, tombol menu, dan judul website.
+===================================================== */
+
+.brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-logo {
+  width: 45px;
+  height: 45px;
+  border-radius: 10px;
+  background: #f5f5f5;
+  color: #20242a;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-weight: bold;
+}
+
+.brand-wrap h1,
+.brand-wrap p {
+  margin: 0;
+}
+
+.brand-wrap h1 {
+  font-size: 20px;
+}
+
+.brand-wrap p {
+  color: #d1d5db;
+  font-size: 14px;
+}
+
+.menu-toggle {
+  display: none;
+  border: 1px solid #4b5563;
+  background: #353b45;
+  color: #f5f5f5;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* =====================================================
+   POIN 2: FLEXBOX 2
+   Mengatur form pencarian dan tombol admin.
+===================================================== */
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.search-box {
+  background: #353b45;
+  border: 1px solid #4b5563;
+  padding: 8px 12px;
+  border-radius: 20px;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.search-box input {
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #ffffff;
+  width: 210px;
+}
+
+.search-box input::placeholder {
+  color: #b6bbc4;
+}
+
+.login-button,
+.primary-button {
+  border: none;
+  background: #f5f5f5;
+  color: #20242a;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.login-button:hover,
+.primary-button:hover {
+  background: #d1d5db;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+  background: #2b3038;
+  border-right: 1px solid #3a4048;
+  padding: 20px;
+}
+
+.side-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.side-nav a {
+  color: #e5e7eb;
+  text-decoration: none;
+  background: #353b45;
+  padding: 12px;
+  border-radius: 10px;
+  font-weight: bold;
+}
+
+.side-nav a:hover,
+.side-nav a.active {
+  background: #f5f5f5;
+  color: #20242a;
+}
+
+/* MAIN CONTENT */
+
+.main-content {
+  padding: 24px;
+}
+
+.hero-panel,
+.carousel-panel,
+.stat-card,
+.panel {
+  background: #2b3038;
+  border: 1px solid #444b55;
+  border-radius: 14px;
+}
+
+/* =====================================================
+   POIN 2: FLEXBOX 3
+   Bagian hero di Main Content memakai Flexbox.
+===================================================== */
+
+.hero-panel {
+  padding: 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.hero-panel h2 {
+  margin: 0;
+}
+
+.hero-panel p {
+  color: #d1d5db;
+  line-height: 1.5;
+}
+
+.section-label {
+  margin: 0 0 6px;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+/* =====================================================
+   POIN 2: FLEXBOX 4
+   Carousel berada di Main Content.
+   Flexbox dipakai untuk header carousel, tombol, dan indikator.
+===================================================== */
+
+.carousel-panel {
+  margin-top: 20px;
+  padding: 20px;
+}
+
+.carousel-header {
+  margin-bottom: 14px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.carousel-header h2 {
+  margin: 0;
+}
+
+.carousel-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.carousel-buttons button {
+  width: 36px;
+  height: 36px;
+  border: 1px solid #4b5563;
+  border-radius: 50%;
+  background: #f5f5f5;
+  color: #20242a;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.carousel-buttons button:hover {
+  background: #d1d5db;
+}
+
+.carousel-box {
+  min-height: 210px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #353b45;
+  border: 1px solid #4b5563;
+}
+
+.carousel-slide {
+  min-height: 210px;
+  padding: 28px;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.carousel-slide.active {
+  display: flex;
+  animation: fadeSlide 0.5s ease;
+}
+
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.slide-label {
+  width: fit-content;
+  padding: 7px 10px;
+  border-radius: 20px;
+  background: #f5f5f5;
+  color: #20242a;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.carousel-slide h3 {
+  max-width: 700px;
+  margin: 14px 0 10px;
+  font-size: 28px;
+}
+
+.carousel-slide p {
+  max-width: 700px;
+  margin: 0;
+  color: #d1d5db;
+  line-height: 1.6;
+}
+
+.carousel-dots {
+  margin-top: 12px;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.dot {
+  width: 11px;
+  height: 11px;
+  border: none;
+  border-radius: 50%;
+  background: #6b7280;
+  cursor: pointer;
+}
+
+.dot.active {
+  background: #f5f5f5;
+}
+
+/* CSS GRID TAMBAHAN UNTUK KARTU STATISTIK */
+
+.stats-grid {
+  margin-top: 20px;
+
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.stat-card {
+  padding: 18px;
+}
+
+.stat-card p {
+  margin: 0;
+  color: #d1d5db;
+}
+
+.stat-card strong {
+  display: block;
+  margin-top: 12px;
+  font-size: 28px;
+  color: #ffffff;
+}
+
+.stat-card small {
+  color: #b6bbc4;
+}
+
+/* CSS GRID TAMBAHAN UNTUK KONTEN BAWAH */
+
+.content-grid {
+  margin-top: 20px;
+
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 16px;
+}
+
+.panel {
+  padding: 20px;
+}
+
+/* =====================================================
+   POIN 2: FLEXBOX 5
+   Header panel memakai Flexbox untuk judul dan badge.
+===================================================== */
+
+.panel-header {
+  margin-bottom: 14px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.panel-header h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.badge {
+  background: #f5f5f5;
+  color: #20242a;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.news-cover {
+  height: 180px;
+  margin-bottom: 16px;
+  background: #353b45;
+  border: 1px solid #4b5563;
+  border-radius: 12px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 42px;
+  font-weight: bold;
+  letter-spacing: 4px;
+}
+
+/* =====================================================
+   POIN 2: FLEXBOX 6
+   Trending list, kategori, dan daftar berita memakai Flexbox.
+===================================================== */
+
+.trending-list,
+.news-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.trending-item {
+  border: 1px solid #4b5563;
+  border-radius: 12px;
+  padding: 12px;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.trending-item span {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #f5f5f5;
+  color: #20242a;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-weight: bold;
+}
+
+.trending-item p {
+  margin: 0;
+  color: #e5e7eb;
+}
+
+.category-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.category-list button {
+  border: 1px solid #4b5563;
+  background: #353b45;
+  color: #f5f5f5;
+  padding: 10px 12px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.category-list button:hover {
+  background: #f5f5f5;
+  color: #20242a;
+}
+
+.news-item {
+  border: 1px solid #4b5563;
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.news-item h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.news-item p {
+  margin: 0;
+  color: #d1d5db;
+  line-height: 1.5;
+}
+
+.site-footer {
+  background: #252a31;
+  border-top: 1px solid #3a4048;
+  color: #d1d5db;
+  text-align: center;
+  padding: 14px;
+}
+
+.hidden-by-search {
+  display: none;
+}
+
+.saved {
+  background: #2ecc71;
+  color: #20242a;
+}
+
+/* =====================================================
+   POIN 3: RESPONSIVITAS TABLET
+   Kartu statistik berubah dari 4 kolom menjadi 2 kolom.
+   Konten bawah berubah menjadi 1 kolom.
+===================================================== */
+
+@media (max-width: 900px) {
+  .dashboard-layout {
+    grid-template-columns: 190px 1fr;
+  }
+
+  .site-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .header-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =====================================================
+   POIN 3: RESPONSIVITAS MOBILE
+   Grid berubah dari dua kolom menjadi satu kolom vertikal.
+===================================================== */
+
+@media (max-width: 650px) {
+  .dashboard-layout {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "header"
+      "sidebar"
+      "main"
+      "footer";
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  .sidebar.open {
+    display: block;
+  }
+
+  .side-nav {
+    flex-direction: row;
+    overflow-x: auto;
+  }
+
+  .side-nav a {
+    white-space: nowrap;
+  }
+
+  .header-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-box input {
+    width: 100%;
+  }
+
+  .hero-panel,
+  .carousel-header,
+  .panel-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .carousel-slide h3 {
+    font-size: 22px;
+  }
+}
